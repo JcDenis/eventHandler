@@ -1,15 +1,15 @@
 /* Events table (posts_actions and events page) */
 td.eventhandler.scheduled,
 tr.line.eventhandler.scheduled:hover {
-    background: #ECFFBF;
+    background-color: light-dark(#ecffbf, #3f5218);
 }
 td.eventhandler.ongoing,
 tr.line.eventhandler.ongoing:hover {
-    background: #FFF3BF;
+    background-color: light-dark(#fff3bf, #5e4d10);
 }
 td.eventhandler.finished,
 tr.line.eventhandler.finished:hover {
-    background: #FFD7BF;
+    background-color: light-dark(#ffd7bf, #633421);
 }
 /* Events list (post page) */
 ul.event-list {
@@ -18,26 +18,26 @@ ul.event-list {
 }
 ul.event-list li {
     margin: 0;
-    padding: 0 0 0 1.3em;
+    padding: 0 0 0 1.6em;
     list-style: none;
     list-style-position: inside;
 }
 .event-node-scheduled {
-    background: transparent url("index.php?pf=eventHandler/css/imgs/event-node-scheduled.png") no-repeat left top;
+    background: transparent url("index.php?pf=eventHandler/css/imgs/event-node-scheduled.svg") no-repeat left 0.2em;
 }
 .event-node-ongoing {
-    background: transparent url("index.php?pf=eventHandler/css/imgs/event-node-ongoing.png") no-repeat left top;
+    background: transparent url("index.php?pf=eventHandler/css/imgs/event-node-ongoing.svg") no-repeat left 0.2em;
 }
 .event-node-finished {
-    background: transparent url("index.php?pf=eventHandler/css/imgs/event-node-finished.png") no-repeat left top;
+    background: transparent url("index.php?pf=eventHandler/css/imgs/event-node-finished.svg") no-repeat left 0.2em;
 }
 a.event-unbind {
-    color : #999 !important;
+    color: #999 !important;
     border: none;
 }
 a.event-unbind:hover,
 a.eventUnbind:focus {
-    color : #06c !important;
+    color: light-dark(#06c, #2ef854) !important;
 }
 .datepicker {
     width: 180px;

@@ -228,10 +228,10 @@ class ListingEvents extends Listing
                         ->text(Html::escapeHTML(trim(Html::clean($this->rs->strField('post_title'))))),
                 ]),
             'startdt' => (new Td())
-                ->class(['nowrap', 'count', $period])
+                ->class(['nowrap', 'count', 'eventhandler', $period])
                 ->items([$date('event_startdt')]),
             'enddt' => (new Td())
-                ->class(['nowrap', 'count', $period])
+                ->class(['nowrap', 'count', 'eventhandler', $period])
                 ->items([$date('event_enddt')]),
             'entries' => (new Td())
                 ->class(['nowrap', 'count'])

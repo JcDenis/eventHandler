@@ -133,7 +133,7 @@ class BackendBehaviors
      */
     public static function adminCss(): string
     {
-        return My::cssLoad(App::auth()->prefs()->get('interface')->getInt('darkmode') === 1 ? 'dark-style' : 'style');
+        return My::cssLoad('style');
     }
 
     /**
