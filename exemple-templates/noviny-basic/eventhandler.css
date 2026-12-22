@@ -11,22 +11,22 @@ ul.event-info li {
     padding-left: 22px;
 }
 li.event-date {
-    background: url('index.php?pf=eventHandler/css/imgs/event-date.png') no-repeat center left;
+    background: url('index.php?pf=eventHandler/css/imgs/event-date.svg') no-repeat center left;
 }
 li.event-duration {
-    background: url('index.php?pf=eventHandler/css/imgs/event-duration.png') no-repeat center left;
+    background: url('index.php?pf=eventHandler/css/imgs/event-duration.svg') no-repeat center left;
 }
 li.event-period {
-    background: url('index.php?pf=eventHandler/css/imgs/event-period.png') no-repeat center left;
+    background: url('index.php?pf=eventHandler/css/imgs/event-period.svg') no-repeat center left;
 }
 li.event-address {
-    background: url('index.php?pf=eventHandler/css/imgs/event-address.png') no-repeat center left;
+    background: url('index.php?pf=eventHandler/css/imgs/event-address.svg') no-repeat center left;
 }
 li.event-geo {
-    background: url('index.php?pf=eventHandler/css/imgs/event-geo.png') no-repeat center left;
+    background: url('index.php?pf=eventHandler/css/imgs/event-geo.svg') no-repeat center left;
 }
 .eventsofpost ul li {
-    background: url('index.php?pf=eventHandler/css/imgs/event-date.png') no-repeat center left;
+    background: url('index.php?pf=eventHandler/css/imgs/event-date.svg') no-repeat center left;
     padding-left: 22px;
 }
 

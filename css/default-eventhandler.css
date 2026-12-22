@@ -11,22 +11,22 @@ ul.event-info li {
     padding-left: 22px;
 }
 li.event-date {
-    background: url('index.php?pf=eventHandler/css/imgs/event-date.png') no-repeat center left;
+    background: url('index.php?pf=eventHandler/css/imgs/event-date.svg') no-repeat center left;
 }
 li.event-duration {
-    background: url('index.php?pf=eventHandler/css/imgs/event-duration.png') no-repeat center left;
+    background: url('index.php?pf=eventHandler/css/imgs/event-duration.svg') no-repeat center left;
 }
 li.event-period {
-    background: url('index.php?pf=eventHandler/css/imgs/event-period.png') no-repeat center left;
+    background: url('index.php?pf=eventHandler/css/imgs/event-period.svg') no-repeat center left;
 }
 li.event-address {
-    background: url('index.php?pf=eventHandler/css/imgs/event-address.png') no-repeat center left;
+    background: url('index.php?pf=eventHandler/css/imgs/event-address.svg') no-repeat center left;
 }
 li.event-geo {
-    background: url('index.php?pf=eventHandler/css/imgs/event-geo.png') no-repeat center left;
+    background: url('index.php?pf=eventHandler/css/imgs/event-geo.svg') no-repeat center left;
 }
 .eventsofpost ul li {
-    background: url('index.php?pf=eventHandler/css/imgs/event-date.png') no-repeat center left;
+    background: url('index.php?pf=eventHandler/css/imgs/event-date.svg') no-repeat center left;
     padding-left: 22px;
 }
 #eventhandler-menu-period ul, #eventhandler-menu-sortorder ul {
@@ -47,19 +47,19 @@ li.event-geo {
     line-height: 1.4em;
 }
 a.event-ical {
-    background: transparent url('index.php?pf=eventHandler/css/imgs/event-ical.png') no-repeat 0 0.25em;
+    background: transparent url('index.php?pf=eventHandler/css/imgs/event-ical.svg') no-repeat 0 0.25em;
     padding: 5px 0 5px 42px;
 }
 a.event-hcal {
-    background: transparent url('index.php?pf=eventHandler/css/imgs/event-hcal.png') no-repeat 0 0.25em;
+    background: transparent url('index.php?pf=eventHandler/css/imgs/event-hcal.svg') no-repeat 0 0.25em;
     padding: 5px 0 5px 42px;
 }
 a.event-atom {
-    background: transparent url('index.php?pf=eventHandler/css/imgs/event-atom.png') no-repeat 0 0.25em;
+    background: transparent url('index.php?pf=eventHandler/css/imgs/event-atom.svg') no-repeat 0 0.25em;
     padding: 5px 0 5px 42px;
 }
 a.event-map {
-    background: transparent url('index.php?pf=eventHandler/css/imgs/event-gmap.png') no-repeat 0 0.25em;
+    background: transparent url('index.php?pf=eventHandler/css/imgs/event-gmap.svg') no-repeat 0 0.25em;
     padding: 5px 0 5px 42px;
 }
 .event-map-place {

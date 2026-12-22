@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace Dotclear\Plugin\eventHandler;
 
 use Dotclear\App;
+use Dotclear\Database\MetaRecord;
+use Dotclear\Database\Statement\SelectStatement;
+use Dotclear\Database\Statement\UpdateStatement;
 use Dotclear\Helper\Process\TraitProcess;
 use Exception;
 
@@ -81,11 +84,50 @@ class Install
                 $s->put('public_hidden_categories', My::hiddenCategories(), 'array');
             }
 
+            // Upgrade: icons are SVG images since 2026.12.22, for all blogs with a copy of the default style sheet
+            if (version_compare(App::version()->getVersion(My::id()), '2026.12.22', '<')) {
+                self::upgradeIcons();
+            }
+
             return true;
         } catch (Exception $e) {
             App::error()->add($e->getMessage());
         }
 
         return true;
+    }
+
+    /**
+     * Use SVG icons in additional style sheets.
+     */
+    private static function upgradeIcons(): void
+    {
+        $table = App::db()->con()->prefix() . App::blogWorkspace()::NS_TABLE_NAME;
+
+        $sql = new SelectStatement();
+        $rs  = $sql
+            ->columns(['blog_id', 'setting_value'])
+            ->from($table)
+            ->where('setting_ns = ' . $sql->quote(My::id()))
+            ->and('setting_id = ' . $sql->quote('public_extra_css'))
+            ->select();
+
+        while ($rs instanceof MetaRecord && $rs->fetch()) {
+            $css = $rs->strField('setting_value');
+            $new = (string) preg_replace('#(pf=eventHandler/css/imgs/event-[a-z]+)\.png#', '$1.svg', $css);
+            if ($new === $css) {
+                continue;
+            }
+
+            $cur = App::db()->con()->openCursor($table);
+            $cur->setField('setting_value', $new);
+
+            $upd = new UpdateStatement();
+            $upd
+                ->where('setting_ns = ' . $upd->quote(My::id()))
+                ->and('setting_id = ' . $upd->quote('public_extra_css'))
+                ->and($rs->strField('blog_id') === '' ? 'blog_id IS NULL' : 'blog_id = ' . $upd->quote($rs->strField('blog_id')))
+                ->update($cur);
+        }
     }
 }
