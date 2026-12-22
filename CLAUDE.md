@@ -25,7 +25,8 @@ Required Dotclear and PHP versions: see `_define.php`.
 * `src/Config.php`: configuration page of the module (plugins manager).
 * `src/ClaudetteMcp/`: tools for the plugin ClaudetteMcp (`list_events`, `set_event`), registered in `src/Frontend.php`
   with the behaviors `ClaudetteMcpAddTool` and `ClaudetteMcpAddPostType` (the type is opened to the entries tools of ClaudetteMcp).
-* `src/EventHandler.php`: events are entries of type "eventhandler" with extra fields.
+* `src/EventHandler.php`: events are entries of type "eventhandler" with extra fields. `duplicateEvent()` makes an unpublished copy
+  (metadata and media, not the related entries).
 * `src/FilterEvents.php`: events list filters.
 * `src/Frontend.php`: public side: behaviors, template tags and URL handlers registration.
 * `src/FrontendBehaviors.php`: public behaviors.
@@ -50,6 +51,10 @@ Required Dotclear and PHP versions: see `_define.php`.
 
 ## Pitfalls
 
+* `Meta::getMetadata()` without `post_type` only sees entries of type "post": give the type, or read the table.
+* Admin dark mode: `css/style.css` uses `light-dark()` like the core, there is no user preference to read and no second style sheet.
+* The default public style sheet is copied in the setting `public_extra_css` at install: a renamed image needs a migration in `src/Install.php`.
+  The PNG icons of the public side stay in `css/imgs/` for customized themes, the module uses the SVG ones.
 * An event entry without row in the table `eventhandler` is not seen (inner join): with ClaudetteMcp, `create_post` gets
   a default row (start and end at the entry date) from `coreAfterPostCreate`, registered only when ClaudetteMcp builds its tools.
 * Classes of `src/ClaudetteMcp/` extend ClaudetteMcp classes: only use them from ClaudetteMcp behaviors (never required).
