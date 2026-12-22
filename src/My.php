@@ -70,7 +70,7 @@ class My extends MyPlugin
         return str_replace(['%', self::ENCLOSE], ['%%', '%s'], $html);
     }
 
-    public static function checkCustomContext(int $context): ?bool
+    protected static function checkCustomContext(int $context): ?bool
     {
         return match ($context) {
             // Add usage perm to backend

@@ -163,7 +163,7 @@ class Template
     public static function EventsFeedURL(ArrayObject $attr): string
     {
         $type = self::attr($attr, 'type', 'atom');
-        if (!in_array($type, ['rss2', 'atom'])) {
+        if (!in_array($type, ['rss2', 'atom'], true)) {
             $type = 'atom';
         }
 
@@ -398,7 +398,9 @@ class Template
         if ($year !== 0) {
             if ($day !== 0) {
                 return sprintf(__('For the day of %s'), Date::str($format, (int) mktime(0, 0, 0, $month, $day, $year)));
-            } elseif ($month !== 0) {
+            }
+
+            if ($month !== 0) {
                 return sprintf(__('For the month of %s'), Date::str(__('%m %Y'), (int) mktime(0, 0, 0, $month, 1, $year)));
             }
 
@@ -448,7 +450,7 @@ class Template
 
         if (isset($attr['period'])) {
             $period = self::attr($attr, 'period');
-            $if[]   = in_array($period, ['', 'all']) ?
+            $if[]   = in_array($period, ['', 'all'], true) ?
                 '(' . $param('event_period') . ' === "" || ' . $param('event_period') . ' === "all")' :
                 '(' . $param('event_period') . ' === ' . var_export($period, true) . ')';
         }
@@ -694,7 +696,9 @@ class Template
 
         if (!empty($attr['rfc822'])) {
             return self::tplValue($attr, $rs . '->getEventRFC822Date("' . $type . '")');
-        } elseif (!empty($attr['iso8601'])) {
+        }
+
+        if (!empty($attr['iso8601'])) {
             return self::tplValue($attr, $rs . '->getEventISO8601Date("' . $type . '")');
         }
 
@@ -748,7 +752,7 @@ class Template
      */
     private static function eventCategoryURL(ArrayObject $attr, string $rs): string
     {
-        return self::tplValue($attr, 'App::blog()->url() . App::url()->getURLFor("eventhandler_list", "category/" . \Dotclear\Helper\Html\Html::sanitizeURL(' . $rs . '->strField("cat_url")))');
+        return self::tplValue($attr, 'App::blog()->url() . App::url()->getURLFor("eventhandler_list", "category/" . \\' . \Dotclear\Helper\Html\Html::class . '::sanitizeURL(' . $rs . '->strField("cat_url")))');
     }
 
     /**
@@ -1160,7 +1164,9 @@ class Template
 
         if (!empty($attr['rfc822'])) {
             return self::tplValue($attr, 'App::frontend()->context()->postsofevent->getRFC822Date("' . $type . '")');
-        } elseif (!empty($attr['iso8601'])) {
+        }
+
+        if (!empty($attr['iso8601'])) {
             return self::tplValue($attr, 'App::frontend()->context()->postsofevent->getISO8601Date("' . $type . '")');
         }
 

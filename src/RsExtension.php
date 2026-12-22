@@ -73,7 +73,7 @@ class RsExtension extends Post
     public static function getEventISO8601Date(MetaRecord $rs, string $type = ''): string
     {
         $tz = $rs->strField('post_tz');
-        if (in_array($type, ['upddt', 'creadt'])) {
+        if (in_array($type, ['upddt', 'creadt'], true)) {
             return Date::iso8601(self::getEventTS($rs, $type) + Date::getTimeOffset($tz), $tz);
         }
 
@@ -89,7 +89,7 @@ class RsExtension extends Post
     public static function getEventRFC822Date(MetaRecord $rs, string $type = ''): string
     {
         $tz = $rs->strField('post_tz');
-        if (in_array($type, ['upddt', 'creadt'])) {
+        if (in_array($type, ['upddt', 'creadt'], true)) {
             return Date::rfc822(self::getEventTS($rs, $type) + Date::getTimeOffset($tz), $tz);
         }
 
@@ -141,7 +141,7 @@ class RsExtension extends Post
     {
         $field = self::getDateField($type);
 
-        return in_array($type, ['upddt', 'creadt']) ?
+        return in_array($type, ['upddt', 'creadt'], true) ?
             Date::dt2str($format, $rs->strField($field), $rs->strField('post_tz')) :
             Date::dt2str($format, $rs->strField($field));
     }
@@ -155,7 +155,9 @@ class RsExtension extends Post
 
         if ($rs->strField('event_startdt') > $now) {
             return 'scheduled';
-        } elseif ($rs->strField('event_enddt') < $now) {
+        }
+
+        if ($rs->strField('event_enddt') < $now) {
             return 'finished';
         }
 

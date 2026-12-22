@@ -231,7 +231,9 @@ class UrlHandler
             App::url()::serveDocument('rss2.xsl', 'text/xml');
 
             return;
-        } elseif (preg_match('#^(?:category/(.+)/)?(atom|rss2)$#', $args, $m)) {
+        }
+
+        if (preg_match('#^(?:category/(.+)/)?(atom|rss2)$#', $args, $m)) {
             // All posts or comments feed
             $type    = $m[2];
             $cat_url = $m[1];
