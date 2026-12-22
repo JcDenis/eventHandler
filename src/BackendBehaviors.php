@@ -74,6 +74,7 @@ class BackendBehaviors
                 'category' => [true, __('Category')],
                 'author'   => [true, __('Author')],
                 'address'  => [false, __('Localization')],
+                'status'   => [true, __('Status')],
             ],
         ];
     }
