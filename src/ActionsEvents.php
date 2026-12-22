@@ -43,6 +43,13 @@ class ActionsEvents extends ActionsPosts
      */
     final public const UNBIND_EVENT_ACTION = 'eventhandler_unbind_event';
 
+    /**
+     * Duplicate events action.
+     *
+     * @var     string  DUPLICATE_EVENT_ACTION
+     */
+    final public const DUPLICATE_EVENT_ACTION = 'eventhandler_duplicate_event';
+
     protected bool $use_render = true;
 
     /**

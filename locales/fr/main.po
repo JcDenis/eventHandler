@@ -973,3 +973,23 @@ msgstr "Événement"
 
 msgid "Zoom level %d"
 msgstr "Niveau de zoom %d"
+
+msgid "Duplicate"
+msgstr "Dupliquer"
+
+msgid "Duplicate events"
+msgstr "Dupliquer les événements"
+
+msgid "Duplicate this event as it was last saved"
+msgstr "Dupliquer cet événement tel qu'il a été enregistré"
+
+msgid "%d event has been duplicated, the copy is not published"
+msgid_plural "%d events have been duplicated, the copies are not published"
+msgstr[0] "%d événement a été dupliqué, la copie n'est pas publiée"
+msgstr[1] "%d événements ont été dupliqués, les copies ne sont pas publiées"
+
+msgid "Event has been duplicated. This is the copy, it is not published."
+msgstr "L'événement a été dupliqué. Ceci est la copie, elle n'est pas publiée."
+
+msgid "You are not allowed to duplicate this event"
+msgstr "Vous n'êtes pas autorisé à dupliquer cet événement"

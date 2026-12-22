@@ -316,6 +316,78 @@ class EventHandler
     }
 
     /**
+     * Duplicate an event.
+     *
+     * The copy is unpublished and dated now, with the event dates and localization,
+     * the metadata (tags...) and the media of the event, but without its related entries.
+     *
+     * @param   int     $post_id    The ID of the event to duplicate
+     *
+     * @return  int     The new event ID
+     */
+    public function duplicateEvent(int $post_id): int
+    {
+        $rs = $post_id > 0 ? $this->getEvents(['post_id' => $post_id]) : MetaRecord::newFromArray([]);
+        if ($rs->isEmpty()) {
+            throw new Exception(__('No such event ID'));
+        }
+        // Password and personal notes are copied: only for users who can already see them
+        if (!(bool) $rs->isEditable()) {
+            throw new Exception(__('You are not allowed to duplicate this event'));
+        }
+
+        $cur_post = App::blog()->openPostCursor();
+        $cur_post->setField('user_id', App::auth()->userID());
+        $cur_post->setField('cat_id', $rs->intField('cat_id') !== 0 ? $rs->intField('cat_id') : null);
+        foreach ([
+            'post_format', 'post_lang', 'post_title',
+            'post_excerpt', 'post_excerpt_xhtml', 'post_content', 'post_content_xhtml', 'post_notes',
+        ] as $field) {
+            $cur_post->setField($field, $rs->strField($field));
+        }
+        $cur_post->setField('post_password', $rs->strField('post_password') !== '' ? $rs->strField('post_password') : null);
+        $cur_post->setField('post_selected', $rs->intField('post_selected'));
+        $cur_post->setField('post_status', App::status()->post()::UNPUBLISHED);
+
+        $cur_event = $this->openEventCursor();
+        foreach (['event_startdt', 'event_enddt', 'event_address', 'event_latitude', 'event_longitude'] as $field) {
+            $cur_event->setField($field, $rs->strField($field));
+        }
+        $cur_event->setField('event_zoom', $rs->intField('event_zoom'));
+
+        $new_id = $this->addEvent($cur_post, $cur_event);
+
+        // Metadata, except relations between entries and events (Meta::getMetadata() only knows entries of type "post" by default)
+        $sql   = new SelectStatement();
+        $metas = $sql
+            ->columns(['meta_id', 'meta_type'])
+            ->from(App::db()->con()->prefix() . App::meta()::META_TABLE_NAME)
+            ->where('post_id = ' . $post_id)
+            ->select();
+        while ($metas instanceof MetaRecord && $metas->fetch()) {
+            if ($metas->strField('meta_type') !== My::META_TYPE) {
+                App::meta()->setPostMeta($new_id, $metas->strField('meta_type'), $metas->strField('meta_id'));
+            }
+        }
+
+        // Media, all types of links
+        $sql   = new SelectStatement();
+        $media = $sql
+            ->columns(['media_id', 'link_type'])
+            ->from(App::db()->con()->prefix() . App::postMedia()::POST_MEDIA_TABLE_NAME)
+            ->where('post_id = ' . $post_id)
+            ->select();
+        while ($media instanceof MetaRecord && $media->fetch()) {
+            App::postMedia()->addPostMedia($new_id, $media->intField('media_id'), $media->strField('link_type'));
+        }
+
+        // --BEHAVIOR-- coreEventHandlerAfterEventDuplicate -- EventHandler, int, int
+        App::behavior()->callBehavior('coreEventHandlerAfterEventDuplicate', $this, $new_id, $post_id);
+
+        return $new_id;
+    }
+
+    /**
      * Update an event.
      *
      * @param   int     $post_id    The event ID

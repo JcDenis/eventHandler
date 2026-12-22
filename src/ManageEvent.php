@@ -238,6 +238,26 @@ class ManageEvent
             return false;
         }
 
+        // Duplicate event (as it is saved)
+        if (!empty($_POST['duplicate']) && self::$can_edit && self::$post_id > 0 && self::$from_id === 0) {
+            $user_tz = is_string($user_tz = App::auth()->getInfo('user_tz')) ? $user_tz : 'UTC';
+
+            // Same as event creation: dates of the entry are in UTC
+            Date::setTZ('UTC');
+
+            try {
+                $new_id = (new EventHandler())->duplicateEvent(self::$post_id);
+
+                Notices::addSuccessNotice(__('Event has been duplicated. This is the copy, it is not published.'));
+                My::redirect(['part' => 'event', 'id' => $new_id]);
+            } catch (Exception $e) {
+                App::error()->add($e->getMessage());
+                Date::setTZ($user_tz);
+            }
+
+            return true;
+        }
+
         // Post data helpers
         $_Int = fn (string $name, int $default = 0): int => isset($_POST[$name]) && is_numeric($val = $_POST[$name]) ? (int) $val : $default;
         $_Str = fn (string $name, string $default = ''): string => isset($_POST[$name]) && is_string($val = $_POST[$name]) ? $val : $default;
@@ -799,6 +819,9 @@ class ManageEvent
                 ->class(['button', $blank_preview ? '' : 'modal'])
                 ->accesskey('p')
                 ->text(__('Preview event') . ' (p)');
+            $buttons[] = (new Submit(['duplicate'], __('Duplicate')))
+                ->form('duplicate-form')
+                ->title(__('Duplicate this event as it was last saved'));
         } else {
             $buttons[] = (new Link('post-cancel'))
                 ->href(self::$from_id > 0 ? App::postTypes()->getPostAdminURL(self::$post instanceof MetaRecord ? self::$post->strField('post_type') : 'post', self::$from_id) : My::manageUrl(['part' => 'events']))
@@ -852,6 +875,15 @@ class ManageEvent
                                 (new Text(null, $side_part)),
                             ]),
                     ]),
+                self::$post_id > 0 && self::$from_id === 0 ?
+                    (new Form('duplicate-form'))
+                        ->method('post')
+                        ->action(My::manageUrl(['part' => 'event']))
+                        ->fields([
+                            App::nonce()->formNonce(),
+                            (new Hidden(['id'], (string) self::$post_id)),
+                        ]) :
+                    (new None()),
                 self::$from_id > 0 ?
                     (new Note())
                         ->class('warning')

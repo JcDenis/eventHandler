@@ -83,6 +83,13 @@ class ActionsEventsDefault
         }
 
         $ap->addAction(
+            [__('Duplicate') => [
+                __('Duplicate events') => ActionsEvents::DUPLICATE_EVENT_ACTION,
+            ]],
+            self::doDuplicate(...)
+        );
+
+        $ap->addAction(
             [__('Entries') => [
                 __('Unbind related entries') => ActionsEvents::UNBIND_EVENT_ACTION,
             ]],
@@ -98,6 +105,31 @@ class ActionsEventsDefault
     protected static function getIntIDs(ActionsPosts $ap): array
     {
         return array_values(array_filter(array_map(fn (mixed $id): int => is_numeric($id) ? (int) $id : 0, $ap->getIDs())));
+    }
+
+    /**
+     * Duplicate events.
+     *
+     * @param   ActionsPosts                    $ap     The actions instance
+     * @param   ArrayObject<string, mixed>      $post   The POST values
+     */
+    public static function doDuplicate(ActionsPosts $ap, ArrayObject $post): void
+    {
+        $ids = self::getIntIDs($ap);
+        if ($ids === []) {
+            throw new Exception(__('No event selected'));
+        }
+
+        $eventHandler = new EventHandler();
+        foreach ($ids as $event_id) {
+            $eventHandler->duplicateEvent($event_id);
+        }
+
+        Notices::addSuccessNotice(sprintf(
+            __('%d event has been duplicated, the copy is not published', '%d events have been duplicated, the copies are not published', count($ids)),
+            count($ids)
+        ));
+        $ap->redirect(false);
     }
 
     /**
