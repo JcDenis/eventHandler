@@ -1,3 +1,12 @@
+eventHandler 2026.12.22
+===========================================================
+* [fix] Add missing column Status to the user preferences of the events list (#2)
+* [fix] Colors of the events periods on the dates of the events list, readable in dark mode (#4)
+* [new] Duplicate events, from the events list or the event page (#6)
+* [change] Icons are now SVG images, also in the additional style sheets already saved (#3)
+* [docs] User guide and help: duplicate events, colors and columns of the events list
+* [refactor] Apply Rector suggestions
+
 eventHandler 2026.11.23
 ===========================================================
 * [new] Events for an AI assistant connected with ClaudetteMcp (list_events, set_event, entries tools)
