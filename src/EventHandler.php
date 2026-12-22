@@ -96,9 +96,7 @@ class EventHandler
             unset($params['event_type']);
         }
 
-        if (!isset($params['post_type'])) {
-            $params['post_type'] = $this->type;
-        }
+        $params['post_type'] ??= $this->type;
 
         $columns = [];
         if (isset($params['columns'])) {
@@ -246,9 +244,7 @@ class EventHandler
         $meta_type = isset($params['meta_type']) && is_string($params['meta_type']) ? $params['meta_type'] : My::META_TYPE;
         unset($params['meta_type'], $params['event_type']);
 
-        if (!isset($params['post_type'])) {
-            $params['post_type'] = '';
-        }
+        $params['post_type'] ??= '';
 
         $sql = new SelectStatement();
         $sql->join(
@@ -598,9 +594,9 @@ class EventHandler
         $timestamp = max(0, $timestamp);
 
         $day       = intdiv($timestamp, 86400);
-        $timestamp = $timestamp % 86400;
+        $timestamp %= 86400;
         $hou       = intdiv($timestamp, 3600);
-        $timestamp = $timestamp % 3600;
+        $timestamp %= 3600;
         $min       = intdiv($timestamp, 60);
 
         $time = [];
