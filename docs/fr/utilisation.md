@@ -42,13 +42,23 @@ Le bouton **Afficher les filtres et options d'affichage** permet de filtrer par 
 
 ![Filtres](img/filtres.png)
 
-Sélectionnez des événements pour appliquer une action : changer le statut, la catégorie, l'auteur, supprimer, ou les lier à des billets.
+La couleur de fond des dates indique la période : vert pour un événement à venir, jaune pour un événement en cours, orange pour un événement terminé.
+
+Les colonnes affichées (dont **Localisation**, masquée par défaut, et **État**) se choisissent dans **Mes préférences**, comme pour les billets.
+
+Sélectionnez des événements pour appliquer une action : changer le statut, la catégorie, l'auteur, supprimer, dupliquer, ou séparer les entrées liées.
 
 ## Créer ou modifier un événement
 
 Cliquez sur **Nouvel événement**. L'écran ressemble à celui d'un billet (titre, contenu, catégorie, statut), avec en plus les dates de début et de fin et la localisation (adresse ou carte).
 
 ![Édition d'un événement](img/edition-evenement.png)
+
+### Dupliquer un événement
+
+Le bouton **Dupliquer**, sous le formulaire d'un événement enregistré, crée une copie et l'ouvre. L'action **Dupliquer les événements** de la liste fait de même pour plusieurs événements.
+
+La copie reprend le contenu, la catégorie, les tags, les fichiers joints, les dates de l'événement et le lieu. Elle n'est pas publiée, elle est datée du moment de la copie et elle ne reprend pas les billets liés. Les modifications en cours non enregistrées ne sont pas copiées.
 
 ## Lier des billets et des événements
 
