@@ -1,3 +1,10 @@
+eventHandler 2026.12.23
+===========================================================
+* [refactor] Apply Rector suggestions to the other files
+* [new] Propose to reset the URL when the title or the date of an unpublished event changes (#7)
+* [fix] Public list: missing French translations, map link no more named GoogleMaps (#8)
+* [refactor] Apply Rector suggestions
+
 eventHandler 2026.12.22
 ===========================================================
 * [fix] Add missing column Status to the user preferences of the events list (#2)
