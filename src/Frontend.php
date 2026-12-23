@@ -127,6 +127,7 @@ class Frontend
         __('scheduled');
         __('ongoing');
         __('finished');
+        __('Map');
 
         // Widgets are registered even if plugin is not active (they check it)
         App::behavior()->addBehavior('initWidgets', Widgets::init(...));
