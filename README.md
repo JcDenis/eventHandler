@@ -22,7 +22,7 @@ A [user guide in French](https://github.com/JcDenis/eventHandler/blob/master/doc
 ## REQUIREMENTS
 
 * Dotclear 2.39
-* PHP 8.1
+* PHP 8.2
 * Dotclear admin permissions for plugin configuration
 * Dotclear usage permissions to manage events
 
