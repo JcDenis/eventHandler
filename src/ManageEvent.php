@@ -484,9 +484,9 @@ class ManageEvent
                 self::$post_format
             );
         }
-
         // Like entries, propose to reset URL when date or title of an unpublished event changes
-        $check_dt = $check_title = false;
+        $check_dt = false;
+        $check_title = false;
         if (!App::auth()->prefs()->get('interface')->getBool('dont_clear_entry_url', false)) {
             $url_format  = App::blog()->settings()->get('system')->getStr('post_url_format', false);
             $check_dt    = preg_match('/{[ymd]}/', $url_format) === 1;
