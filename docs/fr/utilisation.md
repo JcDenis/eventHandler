@@ -50,7 +50,7 @@ Sélectionnez des événements pour appliquer une action : changer le statut, la
 
 ## Créer ou modifier un événement
 
-Cliquez sur **Nouvel événement**. L'écran ressemble à celui d'un billet (titre, contenu, catégorie, statut), avec en plus les dates de début et de fin et la localisation (adresse ou carte).
+Cliquez sur **Nouvel événement**. L'écran ressemble à celui d'un billet (titre, contenu, catégorie, statut), avec en plus les dates de début et de fin et la localisation (adresse ou carte). Comme pour un billet, si vous changez le titre ou la date d'un événement non publié, une fenêtre propose de réinitialiser son URL : elle sera recréée à l'enregistrement.
 
 ![Édition d'un événement](img/edition-evenement.png)
 
